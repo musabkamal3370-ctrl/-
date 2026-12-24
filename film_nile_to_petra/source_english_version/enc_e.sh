@@ -1,0 +1,2 @@
+C="-c:v libx264 -preset veryfast -b:v 3500k -maxrate 9M -bufsize 16M -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -passlogfile work/pl"
+ffmpeg -v error -y -f concat -safe 0 -i work/l.txt $C -pass 1 -an -f null - && ffmpeg -v error -y -f concat -safe 0 -i work/l.txt -i mix_en.wav -map 0:v -map 1:a $C -pass 2 -c:a aac -b:a 192k -movflags +faststart -metadata title="من النيل إلى البتراء.. حضارتان ترويان تاريخ الإنسان" /tmp/claude-0/s/998758834729/scratchpad/n3/out/From_the_Nile_to_Petra_English_Narration_1080p.mp4 && echo ENCOK
