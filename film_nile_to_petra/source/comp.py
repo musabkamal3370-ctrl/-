@@ -365,9 +365,10 @@ def ttl(t,e,d=0):
     add([('حضارتان ترويان تاريخ الإنسان',Q(80),GOLD,960,600+d,'mm')],t+1.2,e,.8,.6,shadow=16)
     add([('FROM THE NILE TO PETRA',CG(46,700),WH,960,722+d,'mm'),('Two Civilizations Telling the Story of Humankind',CG(38,600),ENG,960,776+d,'mm')],t+2.0,e,.8,.6,shadow=12)
 ttl(t,e_);x=[s for s in SH if s['k']=='joint'][-1]['t'];ttl(x-.1,M['CREDITS']-.1)
-b,d=VO['a2'];add([('ماذا لو تحاورت الحضارتان؟',Q(76),WH,960,215,'mm')],b+d*.62,M['PAIR1']-.1,.6,.4,shadow=16)
+b,d=VO['a2'];0 and add([('ماذا لو تحاورت الحضارتان؟',Q(76),WH,960,215,'mm')],b+d*.62,M['PAIR1']-.1,.6,.4,shadow=16)
+AR=json.load(open('ar.json'))
 for q in json.load(open('subs.json')): 
-    if len(q)==4 and SUBS: add([(q[2],LT(43,600),WH,960,1020,'mm')],q[0],q[1],.18,.18,shadow=5,k=1.)
+    if len(q)==4 and SUBS: add([(q[2],LT(37,600),(232,221,200,255),960,1038,'mm'),(AR[q[2]],font(AM,50),WH,960,978,'mm')],q[0],q[1],.18,.18,shadow=5,k=1.)
 t=M['CREDITS'];U=json.load(open('used.json')) if f1>t*FPS-5 else {}
 if U:
     import html,re
@@ -383,11 +384,21 @@ if U:
 # ---------- render
 KF=dict(full=lambda s,i,u:full((s['i'],0),s['a'],i,u,j=s['i']),plate=plate,user=plate,split=split,ch=ch,title=joint,joint=joint,flags=flags,map=mapf,credits=lambda s,i,u:np.zeros((H,W,3),'f4')+np.array([16,14,12.]))
 st=[int(round(s['t']*FPS)) for s in SH]
+JOR={97,323,190,68,142,136,159,542,402,184,'uq','qanat','petra','ummqais'}
+def cornerflag(fr,q,x):
+    if ('cf',q) not in ST:
+        w,h=156,78;t=cv2.resize(flagtex(q),(w,h),interpolation=cv2.INTER_AREA).astype('f4');b=np.zeros((h+44,w+44),'f4');b[22:-22,22:-22]=1
+        sh=cv2.GaussianBlur(np.roll(b,3,0),(0,0),7)*.6
+        m=b.copy();m[20:-20,20:-20]=1;p=np.full((h+44,w+44,3),245,'f4');p[22:-22,22:-22]=t
+        ST[('cf',q)]=(p,m[...,None],sh[...,None])
+    p,m,sh=ST[('cf',q)];R=fr[14:14+p.shape[0],x-22:x-22+p.shape[1]];R*=1-sh*(1-m);R*=1-m;R+=p*m
 def shot(k,n):
     s=SH[k];i=n-st[k];d=(s['e']-s['t']+XF)*FPS;fr=KF[s['k']](s,i,min(1,i/d))
     if s['k']=='full':
         fr=fr*VIG
         if s['cap']: fr*=1-(1-LOW)*ss(i/FPS/.7)
+    if s['k'] in('full','plate','user'): cornerflag(fr,'j' if s['a']['id'] in JOR else 's',1724)
+    if s['k']=='split': cornerflag(fr,'s',1724);cornerflag(fr,'j',40)
     return fr
 def render(n):
     t=n/FPS;k=bisect_right(st,n)-1;fr=shot(k,n);s=SH[k]

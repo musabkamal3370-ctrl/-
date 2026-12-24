@@ -15,7 +15,7 @@ sm=('مروي على ضفة النيل','مشهد من بيانات الأقما
 seg('OPEN','TITLE',(2.7,'full',F('nile'),None),(2.7,'full',F('petra'),None),(2.5,'full',V('7038517',127.04,130.28),None),(2.7,'full',P(97),None))
 seg('TITLE',M['a1']-.2,(1,'title',{},None))
 seg(M['a1']-.2,'a2',(3.3,'full',P(323),('الدير · البتراء','نحو القرن الأول م','The Monastery, Petra')),(3.6,'full',P(190,y=.6),('قوس هادريان · جرش','129 – 130 م',"Hadrian's Arch, Jerash")))
-seg('a2','PAIR1',(3.1,'full',F('barkal'),('جبل البركل ونبتة','مشهد من بيانات الأقمار الصناعية','Jebel Barkal, satellite view')),(2.3,'full',V('7038517',133.48,136.0),None),(4.0,'split',dict(s=P(41),j=P(140),d=290),(('أهرامات نوري','','Pyramids of Nuri'),('الأضرحة الملكية','','Royal Tombs, Petra'))))
+seg('a2','PAIR1',(3.1,'full',F('barkal'),('جبل البركل ونبتة','مشهد من بيانات الأقمار الصناعية','Jebel Barkal, satellite view')),(2.3,'full',V('7038517',133.48,136.0),None),(4.0,'split',dict(s=P(41),j=P(140)),(('أهرامات نوري','','Pyramids of Nuri'),('الأضرحة الملكية','','Royal Tombs, Petra'))))
 seg('PAIR1','b1',(1,'split',dict(s=V('7038517',5.0,10.76),j=P(82,y=.35),b=1),(('مروي','مدينة ملوك كوش','MEROE'),('البتراء','عاصمة الأنباط','PETRA'))))
 seg('b1','b2',(3.6,'full',F('meroe'),sm),(2.4,'full',V('7038517',12.92,15.28),mer),(2.7,'full',V('7038517',63.96,66.76,y=.35),('من تراث مملكة كوش','لوحة مرسومة','Painted panel, heritage of Kush')),(2.7,'full',V('7850636',77.08,80.2),None))
 seg('b2','b3',(3.9,'plate',P(68),('واجهة الخزنة','القرن الأول م','The Treasury, Petra')),(3.6,'plate',P(142),('ضريح القصر','نُحت في وجه الجبل','Palace Tomb, Petra')),(3.9,'plate',P(136),('جبال البتراء','مدينة بين الصخور','The mountains of Petra')))
